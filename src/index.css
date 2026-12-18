@@ -524,3 +524,29 @@ button, input { font: inherit; }
   .movie-grid { grid-template-columns: 1fr; }
   .search { width: 140px; }
 }
+
+
+.nav-item.active {
+  color: #111;
+  background: var(--accent);
+}
+
+.genre-btn {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--muted);
+  padding: 10px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+.genre-btn:hover { color: var(--text); border-color: #444; }
+.genre-btn.active {
+  background: var(--accent);
+  color: #111;
+  border-color: var(--accent);
+}
+.text-link:hover { color: var(--accent); }
+.inline-error {
+  padding: 40px 0;
+  color: var(--muted);
+}

@@ -1,24 +1,39 @@
-import { useState } from 'react';
+import { useState } from 'react'
+import { NavLink, useNavigate } from 'react-router-dom'
 
 export default function Header() {
-  const [query, setQuery] = useState('');
+  const [query, setQuery] = useState('')
+  const navigate = useNavigate()
 
   function handleSubmit(event) {
-    event.preventDefault();
+    event.preventDefault()
+    const trimmed = query.trim()
+    if (!trimmed) return
+    navigate('/search?q=' + encodeURIComponent(trimmed))
+    setQuery('')
   }
 
   return (
     <header className="header">
       <div className="header-inner">
-        <a href="/" className="logo">
+        <NavLink to="/" className="logo">
           <span className="logo-icon">▶</span>
           <span>MovieBox</span>
-        </a>
+        </NavLink>
 
         <nav className="nav">
-          <a href="/" className="nav-item">Главная</a>
-          <a href="/movies" className="nav-item">Фильмы</a>
-          <a href="/about" className="nav-item">О проекте</a>
+          <NavLink to="/" end className={({ isActive }) => 'nav-item' + (isActive ? ' active' : '')}>
+            Главная
+          </NavLink>
+          <NavLink to="/movies" className={({ isActive }) => 'nav-item' + (isActive ? ' active' : '')}>
+            Фильмы
+          </NavLink>
+          <NavLink to="/about" className={({ isActive }) => 'nav-item' + (isActive ? ' active' : '')}>
+            О проекте
+          </NavLink>
+          <NavLink to="/contacts" className={({ isActive }) => 'nav-item' + (isActive ? ' active' : '')}>
+            Контакты
+          </NavLink>
         </nav>
 
         <form className="search" onSubmit={handleSubmit}>
@@ -26,10 +41,10 @@ export default function Header() {
           <input
             value={query}
             onChange={(event) => setQuery(event.target.value)}
-            placeholder="Поиск фильмов"
+            placeholder="Поиск фильма"
           />
         </form>
       </div>
     </header>
-  );
+  )
 }
