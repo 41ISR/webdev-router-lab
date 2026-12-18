@@ -1,8 +1,10 @@
-import MovieCard from '../components/MovieCard.jsx';
-import { movies } from '../data/movies.js';
+import { useSearchParams } from 'react-router-dom'
+import MovieCard from '../components/MovieCard.jsx'
+import { movies } from '../data/movies.js'
 
 export default function SearchPage() {
-  const query = '';
+  const [searchParams] = useSearchParams()
+  const query = (searchParams.get('q') || '').trim()
 
   const results = query
     ? movies.filter((movie) =>
@@ -10,7 +12,7 @@ export default function SearchPage() {
           .toLowerCase()
           .includes(query.toLowerCase())
       )
-    : [];
+    : []
 
   return (
     <section className="page-shell">
@@ -35,5 +37,5 @@ export default function SearchPage() {
         )}
       </div>
     </section>
-  );
+  )
 }

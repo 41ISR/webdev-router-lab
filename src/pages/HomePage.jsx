@@ -1,5 +1,6 @@
-import MovieCard from '../components/MovieCard.jsx';
-import { movies } from '../data/movies.js';
+import { Link } from 'react-router-dom'
+import MovieCard from '../components/MovieCard.jsx'
+import { movies } from '../data/movies.js'
 
 export default function HomePage() {
   return (
@@ -9,10 +10,10 @@ export default function HomePage() {
           <span className="eyebrow">MOVIEBOX / 2026</span>
           <h1>Фильмы, которые<br />стоит посмотреть</h1>
           <p>
-            Небольшая коллекция фильмов с поиском, жанрами
+            Небольшая подборка фильмов с поиском, жанрами
             и отдельными страницами для каждого фильма.
           </p>
-          <a href="/movies" className="primary-btn">Открыть каталог</a>
+          <Link to="/movies" className="primary-btn">Открыть каталог</Link>
         </div>
 
         <div className="hero-poster">
@@ -24,9 +25,9 @@ export default function HomePage() {
       <div className="section-head">
         <div>
           <span className="eyebrow">EDITOR'S PICK</span>
-          <h2>Популярное сейчас</h2>
+          <h2>Подборка сейчас</h2>
         </div>
-        <a href="/movies" className="text-link">Все фильмы →</a>
+        <Link to="/movies" className="text-link">Все фильмы →</Link>
       </div>
 
       <div className="movie-grid">
@@ -35,5 +36,5 @@ export default function HomePage() {
         ))}
       </div>
     </section>
-  );
+  )
 }

@@ -1,11 +1,13 @@
-import { getMovieById } from '../data/movies.js';
+import { useParams, useNavigate } from 'react-router-dom'
+import { getMovieById } from '../data/movies.js'
 
 export default function MoviePage() {
-  const id = 'inception';
-  const movie = getMovieById(id);
+  const { id } = useParams()
+  const navigate = useNavigate()
+  const movie = getMovieById(id)
 
   if (!movie) {
-    return <div className="inline-error">Фильм не найден.</div>;
+    return <div className="inline-error">Фильм не найден.</div>
   }
 
   return (
@@ -34,11 +36,11 @@ export default function MoviePage() {
             <strong>{movie.director}</strong>
           </div>
 
-          <button className="secondary-btn" type="button">
+          <button className="secondary-btn" type="button" onClick={() => navigate(-1)}>
             ← Назад
           </button>
         </div>
       </div>
     </section>
-  );
+  )
 }
